@@ -13,5 +13,6 @@ struct sleepyApp: App {
         WindowGroup {
             ContentView()
         }
+        .windowStyle(.hiddenTitleBar)
     }
 }

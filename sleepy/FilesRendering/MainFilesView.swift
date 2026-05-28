@@ -7,28 +7,33 @@
 
 import SwiftUI
 
-struct FilesView: View {
-    @State private var isAnimating: Bool = false
+struct MainFilesView: View {
+    @State private var selectedFolderURL: URL?
+    @State private var selectedFileURL: URL?
     var body: some View {
         HStack {
             RoundedRectangle(cornerRadius: 40)
                 .fill(.ultraThinMaterial)
                 .frame(width: 300, height: 810)
                 .glassEffect(in: RoundedRectangle(cornerRadius: 40))
+                .overlay(
+                    FolderView(selectedFolderURL: $selectedFolderURL)
+                )
             RoundedRectangle(cornerRadius: 40)
                 .fill(.ultraThinMaterial)
                 .frame(maxWidth: .infinity, maxHeight: 810)
                 .glassEffect(in: RoundedRectangle(cornerRadius: 40))
+                .overlay(
+                    FilesView(selectedFileURL: $selectedFileURL)
+                )
             Spacer()
         }
         .onAppear {
-            withAnimation(.easeInOut(duration: 3.0).repeatForever(autoreverses: true)) {
-                isAnimating = true
-            }
+            
         }
     }
 }
 
 #Preview {
-    FilesView()
+    MainFilesView()
 }
