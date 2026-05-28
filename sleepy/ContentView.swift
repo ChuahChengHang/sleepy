@@ -44,6 +44,7 @@ struct ContentView: View {
                             Color(red: 0.05, green: 0.08, blue: 0.16)
                          ]
             )
+            .ignoresSafeArea()
             HStack {
                 GlassEffectContainer {
                     VStack {
