@@ -84,6 +84,7 @@ struct SidebarView: View {
                 }
             }
         }
+        .padding(.vertical)
         .onAppear {
             withAnimation {
                 isExpanded = true

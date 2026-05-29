@@ -33,24 +33,25 @@ struct ContentView: View {
                     [1.0, 1.0]
                 ],
                 colors: [
-                    Color(red: 0.03, green: 0.04, blue: 0.07),
-                    Color(red: 0.08, green: 0.10, blue: 0.22),
-                    Color(red: 0.02, green: 0.06, blue: 0.18),
+                    Color(red: 0.20, green: 0.16, blue: 0.30),
+                    Color(red: 0.25, green: 0.22, blue: 0.45),
+                    Color(red: 0.18, green: 0.28, blue: 0.50),
                     
-                    Color(red: 0.05, green: 0.08, blue: 0.14),
-                    Color(red: 0.20, green: 0.28, blue: 0.50),
-                    Color(red: 0.04, green: 0.16, blue: 0.35),
+                    Color(red: 0.22, green: 0.20, blue: 0.35),
+                    Color(red: 0.40, green: 0.45, blue: 0.75),
+                    Color(red: 0.25, green: 0.40, blue: 0.65),
                     
-                    Color(red: 0.02, green: 0.03, blue: 0.06),
-                    Color(red: 0.05, green: 0.12, blue: 0.28),
-                    Color(red: 0.02, green: 0.05, blue: 0.14)
+                    Color(red: 0.18, green: 0.16, blue: 0.28),
+                    Color(red: 0.22, green: 0.35, blue: 0.55),
+                    Color(red: 0.18, green: 0.28, blue: 0.45)
                 ]
             )
             .ignoresSafeArea()
-            .blur(radius: 40)
+            .blur(radius: 20)
             HStack {
                 SidebarView(folderTabSelected: $folderTabSelected, aiTabSelected: $aiTabSelected)
-                    .padding(8)
+                    .padding(.vertical, 5)
+                    .padding(.horizontal, 8)
                 if folderTabSelected {
                     MainFilesView()
                 }else if aiTabSelected {
