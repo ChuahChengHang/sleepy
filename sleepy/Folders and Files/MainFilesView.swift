@@ -24,7 +24,7 @@ struct MainFilesView: View {
                 .frame(maxWidth: folderWidth, maxHeight: .infinity)
                 .glassEffect(in: RoundedRectangle(cornerRadius: 40))
                 .overlay(
-                    FolderView(selectedFolderURL: $selectedFolderURL)
+                    FolderView(selectedFolderURL: $selectedFolderURL, selectedFileURL: $selectedFileURL)
                 )
                 .overlay(alignment: .trailing) {
                     resizeEdge
