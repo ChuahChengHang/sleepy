@@ -11,7 +11,7 @@ import SwiftUI
 struct sleepyApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
         .windowStyle(.hiddenTitleBar)
     }

@@ -18,15 +18,17 @@ struct SidebarView: View {
             GlassEffectContainer {
                 VStack {
                     Button {
-                        folderTabSelected = true
-                        aiTabSelected = false
+                        withAnimation(.smooth(duration: 0.3)) {
+                            folderTabSelected = true
+                            aiTabSelected = false
+                        }
                     }label: {
                         Image(systemName: "folder.fill")
                             .frame(width: 50, height: 50)
                             .clipShape(Circle())
                             .font(.system(size: 22))
                             .glassEffect()
-                            .glassEffectUnion(id: "sidebar", namespace: namespace)
+                            .glassEffectUnion(id: "sidebarTop", namespace: namespace)
                     }
                     .tint(folderTabSelected ? tintColor : .white)
                     .frame(width: 50, height: 50)
@@ -34,24 +36,25 @@ struct SidebarView: View {
                     .font(.system(size: 22))
                     if isExpanded {
                         Button {
-                            folderTabSelected = false
-                            aiTabSelected = true
+                            withAnimation(.smooth(duration: 0.3)) {
+                                folderTabSelected = false
+                                aiTabSelected = true
+                            }
                         }label: {
                             Image(systemName: "sparkles.2")
                                 .frame(width: 50, height: 50)
                                 .font(.system(size: 22))
                                 .glassEffect()
-                                .glassEffectUnion(id: "sidebar", namespace: namespace)
+                                .glassEffectUnion(id: "sidebarTop", namespace: namespace)
                         }
                         .tint(aiTabSelected ? tintColor : .white)
                         .frame(width: 50, height: 50)
                         .clipShape(Circle())
                         .font(.system(size: 22))
+                        .transition(.scale.combined(with: .opacity))
                     }
                     Spacer()
                 }
-            }
-            GlassEffectContainer {
                 VStack {
                     Spacer()
                     Button {
@@ -62,31 +65,32 @@ struct SidebarView: View {
                             .clipShape(Circle())
                             .font(.system(size: 22))
                             .glassEffect()
-                            .glassEffectUnion(id: "sidebar", namespace: namespace)
+                            .glassEffectUnion(id: "sidebarBottom", namespace: namespace)
                     }
                     .frame(width: 50, height: 50)
                     .clipShape(Circle())
                     .font(.system(size: 22))
                     if isExpanded {
                         Button {
-                            
+
                         }label: {
                             Image(systemName: "gearshape.fill")
                                 .frame(width: 50, height: 50)
                                 .font(.system(size: 22))
                                 .glassEffect()
-                                .glassEffectUnion(id: "sidebar", namespace: namespace)
+                                .glassEffectUnion(id: "sidebarBottom", namespace: namespace)
                         }
                         .frame(width: 50, height: 50)
                         .clipShape(Circle())
                         .font(.system(size: 22))
+                        .transition(.scale.combined(with: .opacity))
                     }
                 }
             }
         }
         .padding(.vertical)
         .onAppear {
-            withAnimation {
+            withAnimation(.smooth(duration: 0.5)) {
                 isExpanded = true
             }
         }

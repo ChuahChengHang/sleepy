@@ -43,9 +43,6 @@ struct MainFilesView: View {
                 }
                 .padding(.vertical)
         }
-        .onAppear {
-
-        }
     }
 
     private var resizeEdge: some View {

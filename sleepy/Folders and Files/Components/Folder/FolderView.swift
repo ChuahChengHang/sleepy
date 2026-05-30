@@ -47,6 +47,7 @@ struct FolderView: View {
                             .padding(.vertical, 8)
                             .frame(maxWidth: .infinity)
                             .glassEffect(in: RoundedRectangle(cornerRadius: 40))
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     ScrollView {
@@ -55,6 +56,7 @@ struct FolderView: View {
                                 ForEach(workspaceFiles.rootNodes) { node in
                                     FileRow(node: node, selectedFileURL: $selectedFileURL, indent: 0)
                                         .glassEffect(in: RoundedRectangle(cornerRadius: 20))
+                                        .transition(.asymmetric(insertion: .opacity, removal: .identity))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -71,7 +73,14 @@ struct FolderView: View {
                     )
                 }
                 .onAppear {
-                    workspaceFiles.loadProject(at: selectedFolderURL!)
+                    withAnimation(.smooth(duration: 0.35)) {
+                        workspaceFiles.loadProject(at: selectedFolderURL!)
+                    }
+                }
+                .onChange(of: selectedFolderURL) {
+                    withAnimation(.smooth(duration: 0.35)) {
+                        workspaceFiles.loadProject(at: selectedFolderURL!)
+                    }
                 }
             }else {
                 VStack {

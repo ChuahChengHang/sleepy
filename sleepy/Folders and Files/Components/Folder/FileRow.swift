@@ -19,9 +19,10 @@ struct FileRow: View {
                 HStack(spacing: 6) {
                     Group {
                         if node.isDirectory {
-                            Image(systemName: node.isExpanded ? "chevron.down" : "chevron.right")
+                            Image(systemName: "chevron.right")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
+                                .rotationEffect(.degrees(node.isExpanded ? 90 : 0))
                         }
                     }
                     .frame(width: 12)
@@ -44,9 +45,12 @@ struct FileRow: View {
             .buttonStyle(.plain)
             
             if node.isExpanded {
-                ForEach(node.children ?? []) { child in
-                    FileRow(node: child, selectedFileURL: $selectedFileURL, indent: indent + 16)
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(node.children ?? []) { child in
+                        FileRow(node: child, selectedFileURL: $selectedFileURL, indent: indent + 16)
+                    }
                 }
+                .transition(.opacity)
             }
         }
     }
@@ -54,7 +58,9 @@ struct FileRow: View {
     private func handleTap() {
         if node.isDirectory {
             if !node.isLoaded { node.loadChildren() }
-            node.isExpanded.toggle()
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                node.isExpanded.toggle()
+            }
         } else {
             selectedFileURL = node.url
             print("File Opening!")

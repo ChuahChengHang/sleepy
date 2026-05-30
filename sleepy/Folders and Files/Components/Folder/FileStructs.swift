@@ -10,7 +10,7 @@ import Observation
 
 @Observable
 class FileNode: Identifiable {
-    let id = UUID()
+    var id: URL { url }
     let url: URL
     let isDirectory: Bool
 
