@@ -8,7 +8,8 @@ existing file.
 
 ## Formatting
 
-- **4-space indentation.** No tabs.
+- First thing to do, ```command a, control i```.
+- **Indentation** don't matter much as long as it makes sense.
 - **Hug the brace.** A closing brace sits directly against the keyword or trailing-closure
   label that follows it — no space before `else`/`catch`/`label:`/`description:`, one space
   before the opening brace:
