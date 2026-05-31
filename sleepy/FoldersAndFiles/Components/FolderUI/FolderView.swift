@@ -123,7 +123,7 @@ struct FolderView: View {
             }
         }
         .onAppear {
-            //                        UserDefaults.standard.removeObject(forKey: "directory")
+//            UserDefaults.standard.removeObject(forKey: "directory")
             bookmarkCheck()
         }
     }

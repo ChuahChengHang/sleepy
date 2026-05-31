@@ -10,7 +10,6 @@ import SwiftUI
 struct ContentView: View {
     @State private var folderTabSelected: Bool = true
     @State private var aiTabSelected: Bool = false
-
     var body: some View {
         HStack {
             SidebarView(folderTabSelected: $folderTabSelected, aiTabSelected: $aiTabSelected)
@@ -28,8 +27,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ZStack {
-        AppBackground()
-        ContentView()
-    }
+    ContentView()
 }
