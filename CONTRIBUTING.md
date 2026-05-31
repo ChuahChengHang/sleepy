@@ -49,6 +49,9 @@ If you're adding a new capability, figure out which **layer** it belongs to firs
 
 ## Coding conventions
 
+For the full house style — formatting, brace style, naming, the works — see
+[`CODING_STYLE.md`](CODING_STYLE.md). The essentials:
+
 - **SwiftUI + Observation.** State lives in `@Observable` model classes (`EditorDocument`,
   `FileExplorer`); views stay declarative. Use `@State` / `@Bindable` / `@Binding` as the
   existing code does.
@@ -72,6 +75,7 @@ If you're adding a new capability, figure out which **layer** it belongs to firs
 4. Write a clear PR description: what changed, why, and how you verified it. Screenshots or a
    short clip help a lot for UI changes.
 5. Link the issue it addresses, if there is one.
+6. Commits must have a meaningful commit title **OR** your PR will be rejected *swiftly*.
 
 ## Good first issues
 

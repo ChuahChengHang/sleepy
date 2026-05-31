@@ -46,6 +46,9 @@ On first launch, pick a workspace folder. sleepy stores a security-scoped bookma
 - **Resizable layout** — drag to resize the folder pane vs. the editor.
 - **Liquid Glass UI** — glass sidebar with animated tabs, glass panels, launch animation.
 
+## Contributing
+refer to [Contributing](CONTRIBUTING.md)
+
 ## Roadmap / To-Do
 
 Roughly in priority order:
