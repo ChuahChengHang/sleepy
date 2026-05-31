@@ -1,6 +1,6 @@
 # sleepy
 
-A native macOS code editor, built from scratch in SwiftUI with a Liquid Glass interface.
+A native macOS code editor, built from scratch in SwiftUI with a Liquid Glass interface. Thought of with about 3-4h of sleep.
 
 `sleepy` is a lightweight code editor for macOS. Instead of leaning on a web view or a
 prebuilt editor component, the text surface is hand-built on AppKit's `NSTextView` —
