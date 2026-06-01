@@ -57,6 +57,7 @@ Roughly in priority order:
 - [ ] **Language detection** — a registry mapping file extension / filename / shebang to a language.
 - [ ] **LSP integration** — diagnostics (error underlines), completion, hover, go-to-definition,
       via language servers over JSON-RPC. (Will likely require disabling the App Sandbox.)
+- [ ] **Git** - implementing git into the project to allow version control.
 - [ ] **Tabs** — multiple open files at once, with per-file dirty state.
 - [ ] **Editor context menu** — Save, Reveal in Finder, etc.
 - [ ] **AI "Slop" tab** — the Intelligence tab is currently a placeholder.
