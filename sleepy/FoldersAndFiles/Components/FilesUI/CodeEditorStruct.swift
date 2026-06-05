@@ -10,7 +10,7 @@ import Observation
 
 @MainActor
 @Observable
-final class EditorDocument {
+final class EditorDocument: Identifiable {
     let fileURL: URL
     var text: String = "" { didSet { textChanged() } }
     var isDirty: Bool = false
@@ -19,12 +19,26 @@ final class EditorDocument {
     private var savedText = ""
     private var autosave: Task<Void, Never>?
 
+    // The file URL is a stable identity for tabs and editor state. `nonisolated` so the
+    // Identifiable conformance doesn't cross the main actor (fileURL is an immutable let).
+    nonisolated var id: URL { fileURL }
+    var displayName: String { fileURL.lastPathComponent }
+
+    // Detected from the extension/name, with the first line as a shebang fallback.
+    var language: Language {
+        let firstLine = text.split(separator: "\n", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init)
+        return Language.detect(for: fileURL, firstLine: firstLine)
+    }
+
     init(fileURL: URL) {
         self.fileURL = fileURL
         load()
     }
 
+    var fileKind: FileKind { FileKind.of(fileURL) }
+
     private func load() {
+        guard fileKind == .text else { return } // images/binaries get a preview, not a text load.
         do {
             let contents = try String(contentsOf: fileURL, encoding: .utf8)
             savedText = contents

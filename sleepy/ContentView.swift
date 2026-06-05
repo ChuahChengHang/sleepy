@@ -8,24 +8,52 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var folderTabSelected: Bool = true
-    @State private var aiTabSelected: Bool = false
+    @Environment(AppRouter.self) private var router
+    @Environment(Workspace.self) private var workspace
+
     var body: some View {
-        HStack {
-            SidebarView(folderTabSelected: $folderTabSelected, aiTabSelected: $aiTabSelected)
+        @Bindable var router = router
+        HStack(spacing: 0) {
+            SidebarView(selectedTab: $router.selectedTab)
                 .padding(.vertical, 5)
                 .padding(.horizontal, 8)
-            if folderTabSelected {
-                MainFilesView()
-            } else if aiTabSelected {
-                SlopView()
+            Group {
+                switch router.selectedTab {
+                case .files:
+                    MainFilesView()
+                case .sourceControl:
+                    SourceControlView()
+                case .search:
+                    ProjectSearchView()
+                case .intelligence:
+                    SlopView()
+                }
             }
-            Spacer()
+            // Distinct identity per tab so switching cross-fades with a frosted blur-replace
+            // (liquid-glass-feeling) transition rather than a hard cut.
+            .id(router.selectedTab)
+            .transition(.blurReplace)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onChange(of: workspace.revealTarget) { _, target in
+            // A search hit / diagnostic asked to reveal a line — bring the editor forward.
+            if target != nil {
+                withAnimation(.smooth(duration: 0.25)) { router.selectedTab = .files }
+            }
+        }
+        .sheet(isPresented: $router.showAddPackage) {
+            AddPackageSheet()
+        }
     }
 }
 
 #Preview {
     ContentView()
+        .environment(AppRouter())
+        .environment(Workspace())
+        .environment(AppSettings())
+        .environment(LanguageService())
+        .environment(TerminalSession())
+        .environment(SimulatorService())
 }

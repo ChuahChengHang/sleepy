@@ -67,8 +67,10 @@ class FileNode: Identifiable {
 final class FileExplorer {
 
     var rootNodes: [FileNode] = []
+    private(set) var projectURL: URL?
 
     func loadProject(at projectURL: URL) {
+        self.projectURL = projectURL
         do {
             let urls = try FileManager.default.contentsOfDirectory(
                 at: projectURL,
@@ -98,5 +100,52 @@ final class FileExplorer {
         } catch {
             print(error)
         }
+    }
+
+    func reload() {
+        guard let projectURL else { return }
+        loadProject(at: projectURL)
+    }
+
+    // MARK: - Mutations (each reloads the tree so the UI reflects the change)
+
+    func createFile(named name: String, in directory: URL) {
+        let target = directory.appendingPathComponent(name)
+        if !FileManager.default.createFile(atPath: target.path, contents: Data()) {
+            print("Couldn't create file at \(target.path)")
+        }
+        reload()
+    }
+
+    func createFolder(named name: String, in directory: URL) {
+        do {
+            try FileManager.default.createDirectory(at: directory.appendingPathComponent(name), withIntermediateDirectories: false)
+        } catch {
+            print("Couldn't create folder: \(error)")
+        }
+        reload()
+    }
+
+    func rename(_ url: URL, to newName: String) {
+        do {
+            try FileManager.default.moveItem(at: url, to: url.deletingLastPathComponent().appendingPathComponent(newName))
+        } catch {
+            print("Couldn't rename: \(error)")
+        }
+        reload()
+    }
+
+    // Move to Trash rather than hard-delete — recoverable from Finder.
+    func delete(_ url: URL) {
+        do {
+            try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+        } catch {
+            print("Couldn't delete: \(error)")
+        }
+        reload()
+    }
+
+    func reveal(_ url: URL) {
+        NSWorkspace.shared.activateFileViewerSelecting([url])
     }
 }

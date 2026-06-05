@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# sourcekit-lsp build server config (machine-specific paths into DerivedData)
+buildServer.json
+
+# Simulator build derived data created by sleepy's Build/Run
+.sleepy-build/

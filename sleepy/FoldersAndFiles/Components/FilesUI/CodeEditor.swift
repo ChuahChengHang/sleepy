@@ -6,61 +6,67 @@
 //
 
 import SwiftUI
-internal import System
 
 struct CodeEditor: View {
-    @Binding var fileURL: URL?
-    @State private var text: String = ""
-    @State private var loadError: String?
-    @State private var document: EditorDocument?
-    @Binding var isDirty: Bool
+    @Environment(AppSettings.self) private var settings
+    @Environment(LanguageService.self) private var lsp
+    @Environment(Workspace.self) private var workspace
+    @Bindable var document: EditorDocument
+
+    // The reveal request only applies to this editor if it targets this document.
+    private var revealForThisDocument: Workspace.RevealTarget? {
+        guard let target = workspace.revealTarget, target.documentID == document.id else { return nil }
+        return target
+    }
+
     var body: some View {
         Group {
-            if let document {
-                if let error = document.loadError {
-                    ContentUnavailableView {
-                        Label("Couldn't Open File", systemImage: "exclamationmark.triangle")
-                    } description: {
-                        Text(error)
-                    }
-                } else {
-                    EditorContainer(document: document)
-                        .padding()
-                }
-            } else {
+            if let error = document.loadError {
                 ContentUnavailableView {
-                    Label("No File", systemImage: "doc")
+                    Label("Couldn't Open File", systemImage: "exclamationmark.triangle")
+                }description: {
+                    Text(error)
                 }
+            }else {
+                CodeEditorView(
+                    text: $document.text,
+                    language: document.language,
+                    theme: settings.theme,
+                    font: settings.editorFont,
+                    softWrap: settings.softWrap,
+                    diagnostics: lsp.diagnostics(for: document.fileURL),
+                    diagnosticsToken: lsp.token,
+                    revealLine: revealForThisDocument?.line,
+                    revealToken: revealForThisDocument?.token ?? 0,
+                    goToDefinition: { line, character in
+                        // ⌘-click → resolve the definition, then open it at its line.
+                        lsp.definition(for: document.fileURL, language: document.language, line: line, character: character) { target in
+                            if let target { workspace.open(target.url, line: target.line + 1) }
+                        }
+                    }
+                )
+                .padding()
             }
         }
-        .task(id: fileURL) {
-            document?.flush()
-            document = fileURL.map { EditorDocument(fileURL: $0) }
+        .task(id: document.id) {
+            lsp.didOpen(document)
         }
-        .onChange(of: document?.isDirty ?? false) { _, dirty in
-            withAnimation {
-                isDirty = dirty
-            }
+        .onChange(of: document.text) {
+            lsp.didChange(document)
         }
         .background {
             Button {
-                document?.flush()
-            } label: {
+                document.flush() // flush is cancelling autosave and saving the file.
+            }label: {
                 EmptyView()
             }
-                .keyboardShortcut("s", modifiers: .command)
-                .opacity(0)
+            .keyboardShortcut("s", modifiers: .command)
+            .opacity(0)
         }
-    }
-}
-
-private struct EditorContainer: View {
-    @Bindable var document: EditorDocument
-    var body: some View {
-        CodeEditorView(text: $document.text)
     }
 }
 
 #Preview {
-    CodeEditor(fileURL: .constant(URL(filePath: "")), isDirty: .constant(false))
+    CodeEditor(document: EditorDocument(fileURL: URL(filePath: "/etc/hosts")))
+        .environment(AppSettings())
 }

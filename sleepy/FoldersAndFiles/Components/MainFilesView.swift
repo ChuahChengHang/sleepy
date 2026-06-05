@@ -8,9 +8,7 @@
 import SwiftUI
 
 struct MainFilesView: View {
-    @State private var selectedFolderURL: URL?
-    @State private var selectedFileURL: URL?
-
+    @Environment(TerminalSession.self) private var terminal
     @State private var folderWidth: CGFloat = 300
     @State private var dragStartWidth: CGFloat?
 
@@ -24,24 +22,38 @@ struct MainFilesView: View {
                 .frame(maxWidth: folderWidth, maxHeight: .infinity)
                 .glassEffect(in: RoundedRectangle(cornerRadius: 40))
                 .overlay(
-                    FolderView(selectedFolderURL: $selectedFolderURL, selectedFileURL: $selectedFileURL)
+                    FolderView()
                 )
                 .overlay(alignment: .trailing) {
                     resizeEdge
                 }
                 .padding(.vertical)
 
-            RoundedRectangle(cornerRadius: 40)
-                .fill(.ultraThinMaterial)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .glassEffect(in: RoundedRectangle(cornerRadius: 40))
-                .overlay(
-                    FilesView(selectedFileURL: $selectedFileURL)
-                )
-                .overlay(alignment: .leading) {
-                    resizeEdge
+            // The editor pane stacks the terminal drawer below it, so the terminal only ever
+            // covers the code editor — never the folder pane or sidebar. A maximized terminal
+            // takes over the whole editor column (the editor card hides).
+            VStack(spacing: 8) {
+                if !(terminal.isVisible && terminal.isMaximized) {
+                    RoundedRectangle(cornerRadius: 40)
+                        .fill(.ultraThinMaterial)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .glassEffect(in: RoundedRectangle(cornerRadius: 40))
+                        .overlay(
+                            FilesView()
+                        )
+                        .overlay(alignment: .leading) {
+                            resizeEdge
+                        }
                 }
-                .padding(.vertical)
+
+                if terminal.isVisible {
+                    BottomPanel()
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .padding(.vertical)
+            .animation(.smooth(duration: 0.25), value: terminal.isVisible)
+            .animation(.smooth(duration: 0.25), value: terminal.isMaximized)
         }
     }
 
@@ -75,4 +87,5 @@ struct MainFilesView: View {
 
 #Preview {
     MainFilesView()
+        .environment(Workspace())
 }

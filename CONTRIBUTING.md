@@ -23,7 +23,7 @@ on the roadmap), open an issue first so we can agree on the approach before you 
 
 1. Make sure you have **macOS 26+** and **Xcode 26+** (Swift 6 toolchain).
 2. Fork and clone the repo.
-3. Open `sleepy.xcodeproj`, select the **sleepy** scheme → **My Mac**, and press **⌘R**.
+3. Open `sleepyClaude.xcodeproj`, select the **sleepyClaude** scheme → **My Mac**, and press **⌘R**.
 4. Pick a workspace folder when prompted, and start poking around.
 
 ## Where things live
